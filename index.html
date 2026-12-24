@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dias and Singh family tree</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Dias and Singh family tree"><meta property="og:description" content="Tap to open, then choose your name.">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fcfcfa;color:#1f1f1c;font:19px/1.5 Georgia,serif;text-align:center}main{padding:24px;max-width:420px}h1{font-weight:400;font-size:38px;line-height:1.15;margin:0 0 12px}input,button{font:19px/1 system-ui,sans-serif;height:56px;border-radius:28px;width:100%;box-sizing:border-box;padding:0 24px;margin-top:12px}input{border:1px solid #bbb9b0;background:#fff}button{border:0;background:#1f1f1c;color:#fff}[hidden]{display:none}</style></head>
+<body><main><h1>Dias and Singh family tree</h1><p id="m">Opening…</p><form id="f" hidden><input id="w" aria-label="Family words" autocapitalize="none" autocomplete="off" spellcheck="false"><button>Open the tree</button></form></main>
+<script src="tree.js"></script><script>
+(function(){var T=window.TREE,$=function(i){return document.getElementById(i)},U=function(b){var s=atob(b),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
+function fix(w){return decodeURIComponent(w).toLowerCase().trim().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'')}
+function ask(t){$('m').textContent=t;$('f').hidden=false;$('w').focus()}
+function open(w){w=fix(w);$('f').hidden=true;$('m').textContent='Opening…';if(!window.crypto||!crypto.subtle)return ask('This browser is too old to open the tree. Please try a newer phone or computer.');
+crypto.subtle.importKey('raw',new TextEncoder().encode(w),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:U(T.s),iterations:T.n},k,{name:'AES-GCM',length:256},false,['decrypt'])}).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:U(T.i)},k,U(T.d))}).then(function(b){try{localStorage.setItem('family.word',w)}catch(e){}
+history.replaceState(null,'','#'+w);var h=new TextDecoder().decode(b);document.open();document.write(h);document.close()},function(){ask('Those words didn’t work. Please check them and try again.')})}
+$('f').onsubmit=function(e){e.preventDefault();open($('w').value)};
+var w=location.hash.slice(1);if(!w)try{w=localStorage.getItem('family.word')||''}catch(e){}
+w?open(w):ask('Please type the four family words you were sent.')})();
+</script></body></html>
